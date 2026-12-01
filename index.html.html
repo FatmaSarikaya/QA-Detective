@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Detective 🕵️</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top bar with mute button -->
+  <header class="topbar">
+    <span class="topbar-title">QA Detective 🕵️</span>
+    <button id="mute-btn" class="mute-btn" aria-label="Mute sound">
+      <span id="mute-icon">🔊</span>
+    </button>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== HOME SCREEN ===== -->
+    <section id="screen-home" class="screen">
+      <div class="home-hero">
+        <div class="home-logo">🕵️</div>
+        <h1>QA Detective</h1>
+        <p class="tagline">Crack cases, learn software testing!</p>
+      </div>
+
+      <div class="home-stats">
+        <div class="stat-chip"><span id="home-level">Level 1</span></div>
+        <div class="stat-chip"><span id="home-xp">0 XP</span></div>
+        <div class="stat-chip"><span id="home-progress">0 of 30 questions solved</span></div>
+      </div>
+
+      <div class="home-actions">
+        <button id="btn-continue" class="btn btn-primary">▶ Continue</button>
+        <button id="btn-new-game" class="btn btn-secondary">New Game</button>
+        <button id="btn-go-map" class="btn btn-ghost">🗂️ Case Map</button>
+        <button id="btn-go-profile" class="btn btn-ghost">🏅 Profile</button>
+      </div>
+
+      <div class="home-badges">
+        <h3>Your Badges</h3>
+        <div id="home-badges"></div>
+      </div>
+    </section>
+
+    <!-- ===== CASE MAP SCREEN ===== -->
+    <section id="screen-map" class="screen hidden">
+      <div class="screen-header">
+        <h2>🗂️ Choose a Case</h2>
+        <button id="btn-map-home" class="btn btn-ghost">← Home</button>
+      </div>
+      <p class="muted">Pick a case to start. Complete all questions to solve it!</p>
+      <div id="map-cases" class="case-list"></div>
+    </section>
+
+    <!-- ===== QUIZ SCREEN ===== -->
+    <section id="screen-quiz" class="screen hidden">
+      <div class="screen-header">
+        <h2 id="quiz-case-title">Case</h2>
+        <button id="btn-quit-quiz" class="btn btn-ghost">✕ Quit</button>
+      </div>
+
+      <div class="quiz-progress">
+        <div class="quiz-progress-track">
+          <div id="quiz-progress-bar" class="quiz-progress-fill" style="width:0%"></div>
+        </div>
+        <span id="quiz-progress-text" class="muted">Question 1 of 10</span>
+      </div>
+
+      <h3 id="quiz-question" class="quiz-question"></h3>
+      <div id="quiz-options" class="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+      <button id="btn-next" class="btn btn-primary hidden">Next Question →</button>
+    </section>
+
+    <!-- ===== RESULTS SCREEN ===== -->
+    <section id="screen-results" class="screen hidden">
+      <h2 id="results-case">Case complete!</h2>
+      <div id="results-stars" class="results-stars">⭐</div>
+      <p id="results-score" class="results-score"></p>
+      <p id="results-xp" class="results-xp"></p>
+      <div id="results-levelup" class="results-levelup hidden"></div>
+      <div id="results-badges" class="results-badges hidden"></div>
+
+      <div class="results-actions">
+        <button id="btn-results-map" class="btn btn-primary">🗂️ Back to Cases</button>
+        <button id="btn-results-profile" class="btn btn-ghost">🏅 View Profile</button>
+      </div>
+    </section>
+
+    <!-- ===== PROFILE SCREEN ===== -->
+    <section id="screen-profile" class="screen hidden">
+      <div class="screen-header">
+        <h2>🏅 Profile</h2>
+        <button id="btn-profile-home" class="btn btn-ghost">← Home</button>
+      </div>
+
+      <div class="profile-card">
+        <div id="profile-level" class="profile-level"></div>
+        <div id="profile-xp" class="profile-xp"></div>
+        <div class="profile-xp-track">
+          <div id="profile-xp-bar" class="profile-xp-fill" style="width:0%"></div>
+        </div>
+        <div id="profile-xp-next" class="muted"></div>
+      </div>
+
+      <h3 class="section-title">Case Progress</h3>
+      <div id="profile-cases" class="profile-cases"></div>
+
+      <h3 class="section-title">Badges</h3>
+      <div id="profile-badges" class="badge-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- Load the bundled game script (compiled from TypeScript) -->
+  <script src="dist/game.js"></script>
+</body>
+</html>
